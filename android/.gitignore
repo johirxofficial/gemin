@@ -1,0 +1,18 @@
+# Android project ignores
+.gradle/
+.kotlin/
+build/
+/captures/
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+
+# The Gradle wrapper (gradlew, gradlew.bat, gradle-wrapper.jar,
+# gradle-wrapper.properties) is intentionally tracked so fresh clones and CI
+# use the pinned Gradle version.
+
+# Remember to never publicly share your keystore.
+# See https://flutter.dev/to/reference-keystore
+key.properties
+**/*.keystore
+**/*.jks

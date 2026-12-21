@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- INTERNET is needed by the Flutter tool for development. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Debug builds only: allow cleartext HTTP for local development hosts
+         (for example a localhost JSON server or loopback test stream).
+         The release manifest keeps android:usesCleartextTraffic="false". -->
+    <application
+        android:usesCleartextTraffic="true"
+        tools:replace="android:usesCleartextTraffic" />
+</manifest>

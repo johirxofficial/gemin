@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gemin midnight ink and amber seed used by native launch surfaces. -->
+    <color name="gemin_ink">#080C12</color>
+    <color name="gemin_amber">#FFB454</color>
+    <color name="ic_launcher_background">#080C12</color>
+</resources>
