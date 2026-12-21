@@ -12,8 +12,12 @@ branding, colours, destinations, categories, channels, and request headers —
 from that fresh response. Nothing from the remote catalog is ever cached to
 disk.
 
-> **Repository status:** this is a local project. No GitHub repository has been
-> created or pushed from this workspace, and no release has been published.
+> **Repository status:** Gemin is published as a public open-source repository
+> at [`johirxofficial/gemin`](https://github.com/johirxofficial/gemin). Its
+> default bootstrap URL (`examples/app.json`) and example channel files are
+> served live from the `main` branch via `raw.githubusercontent.com`. GitHub
+> Actions builds debug and release APKs as workflow artifacts; no
+> production-signed APK release has been published.
 
 ## Highlights
 
@@ -151,6 +155,11 @@ Verified in the development environment:
 - `flutter test --concurrency=1` – all 85 unit and widget tests pass.
 - `flutter build apk --debug` and `flutter build apk --release` – APKs build
   successfully with the memory-bounded Gradle settings.
+
+- GitHub Actions [`Android Build`](https://github.com/johirxofficial/gemin/actions/runs/50764953183)
+  run for commit `2e21f11` – analyze, tests, debug and release APK builds, and
+  artifact uploads all succeeded. With no signing secrets configured, the
+  release artifact is debug-key-signed and is not production-signed.
 
 Not verified: physical Android TV hardware, a TV emulator system image,
 physical phones, casting, or real broadcaster streams. Hardware playback and

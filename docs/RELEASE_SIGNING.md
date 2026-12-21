@@ -196,10 +196,23 @@ Verified in this workspace:
   `usesCleartextTraffic=false` for release and `true` for debug, the Leanback
   feature and banner, and both `LAUNCHER` and `LEANBACK_LAUNCHER` categories.
 
+- The GitHub Actions workflow succeeded on the public repository: run
+  `50764953183` on commit `2e21f11` completed all steps with no signing
+  secrets configured. The signing step emitted its expected
+  `Release signing secrets are not configured…` warning, `apksigner`
+  reported `certificate DN: C=US, O=Android, CN=Android Debug`
+  (SHA-256 `4a629424271336abb71619f8a2e4f4ddcc585b0bf16df9f5e4e5036960ab0946`
+  on that runner), and the certificate step emitted its debug-certificate
+  warning. Both artifacts were uploaded (`gemin-debug-apk` and
+  `gemin-release-apk`, the latter a debug-signed verification build only).
+  The workflow's normal push run therefore does **not** verify the
+  repository-secrets signing path.
+
 Not verified here:
 
-- A build using a real release keystore, the GitHub Actions workflow (the
-  repository has not been pushed), or Play Console uploads. The signing logic
-  is the code in `android/app/build.gradle.kts` described above; validate your
-  first signed build with `apksigner verify --print-certs` and install it on a
-  test device.
+- A CI build using real repository signing secrets (all four required for
+  `Configure optional release signing` to write `android/key.properties`), a
+  local build using a real release keystore, or Play Console uploads. The
+  signing logic is the code in `android/app/build.gradle.kts` and the workflow
+  step described above; validate your first signed build with
+  `apksigner verify --print-certs` and install it on a test device.

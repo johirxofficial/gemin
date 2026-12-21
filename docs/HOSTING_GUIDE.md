@@ -22,9 +22,9 @@ https://your-host.example/gemin/
 - Stream URLs inside channel files can point to any HTTPS origin you are
   authorized to use. They do not need to be on the same host.
 - The example files in `examples/` use URLs under
-  `https://raw.githubusercontent.com/johirxofficial/gemin/main/examples/`.
-  Those URLs become live only if the project is published to that repository
-  location; replace them with your own HTTPS URLs for production.
+  `https://raw.githubusercontent.com/johirxofficial/gemin/main/examples/`,
+  which are served live from the public `johirxofficial/gemin` repository on
+  branch `main`. Replace them with your own HTTPS URLs for production.
 
 > Keep your production lineup in a repository or bucket you control. A public
 > `app.json` is visible to anyone who knows its URL.

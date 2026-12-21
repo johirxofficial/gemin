@@ -191,9 +191,17 @@ resource directories.
    The release artifact from a run without signing secrets is **not**
    production-signed.
 
-The workflow files have not been executed on GitHub from this workspace
-because the repository has not been pushed. Their steps mirror the local
-commands that were verified.
+The workflow has been executed on GitHub Actions for the public repository
+[`johirxofficial/gemin`](https://github.com/johirxofficial/gemin): run
+`50764953183` (commit `2e21f11`) completed with every step green — Flutter
+3.50.3 setup on `ubuntu-latest`, analyze (`No issues found!`), tests
+(`85 tests passed`), debug and release APK builds, certificate inspection, and
+both artifact uploads (`gemin-debug-apk` and `gemin-release-apk`). No signing
+secrets were configured for that run, so the signing step and certificate
+inspection emitted warnings and the release artifact is debug-key-signed
+(`CN=Android Debug`); it is a verification build only. The runner also printed
+non-fatal deprecation notices for `actions/setup-java@v4` (in favour of v5) and
+Node 20–targeted action majors; the pinned versions continue to work.
 
 ## 7. Troubleshooting
 
