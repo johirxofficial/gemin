@@ -1,0 +1,74 @@
+{
+  "source_id": "bangladesh",
+  "updated_at": "2026-12-21T00:00:00Z",
+  "notice": "EXAMPLE ONLY — every channel below is a placeholder mapped to an authorized public test stream (Mux, Apple, W3C). Replace with your own licensed/authorized stream URLs and real request headers before publishing.",
+  "categories": [
+    {
+      "id": "bangla-entertainment",
+      "name": "Bangla Entertainment",
+      "enabled": true,
+      "sort_order": 10,
+      "channels": [
+        {
+          "id": "bd-test-hls-1",
+          "name": "Gemin Test Bangla",
+          "description": "Placeholder Bangla entertainment channel using the public Mux HLS test stream.",
+          "logo": "",
+          "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "stream_type": "hls",
+          "enabled": true,
+          "sort_order": 10,
+          "featured": true
+        },
+        {
+          "id": "bd-test-hls-2",
+          "name": "Gemin Test Bangla HD",
+          "description": "Placeholder HD channel using the public Mux HLS variant playlist.",
+          "stream_url": "https://test-streams.mux.dev/x36xhzz/url_6/193039199_mp4_h264_aac_hq_7.m3u8",
+          "stream_type": "hls",
+          "enabled": true,
+          "sort_order": 20
+        },
+        {
+          "id": "bd-test-mp4",
+          "name": "Gemin Test Bangla Cinema",
+          "description": "Placeholder finite MP4 channel with example per-channel request options (seek bar available).",
+          "stream_url": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+          "stream_type": "mp4",
+          "enabled": true,
+          "sort_order": 30,
+          "headers": {
+            "Referer": "https://example.com/",
+            "X-Playback-Token": "replace-with-your-authorized-token"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bangla-news",
+      "name": "News & Talk",
+      "enabled": true,
+      "sort_order": 20,
+      "channels": [
+        {
+          "id": "bd-test-news-live",
+          "name": "Test News Live",
+          "description": "Placeholder news channel using the public Apple HLS advanced example stream.",
+          "stream_url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+          "stream_type": "hls",
+          "enabled": true,
+          "sort_order": 10
+        },
+        {
+          "id": "bd-test-news-ts",
+          "name": "Test News TS",
+          "description": "Placeholder channel using a public raw MPEG-TS test segment from Mux.",
+          "stream_url": "https://test-streams.mux.dev/x36xhzz/url_6/url_846/193039199_mp4_h264_aac_hq_7.ts",
+          "stream_type": "ts",
+          "enabled": true,
+          "sort_order": 20
+        }
+      ]
+    }
+  ]
+}

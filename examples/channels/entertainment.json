@@ -1,0 +1,69 @@
+{
+  "source_id": "entertainment",
+  "updated_at": "2026-12-21T00:00:00Z",
+  "notice": "EXAMPLE ONLY — every channel below is a placeholder mapped to an authorized public test stream (W3C, MDN, Google Shaka, Mux, Apple). Replace with your own licensed/authorized stream URLs and real request headers before publishing.",
+  "categories": [
+    {
+      "id": "movies",
+      "name": "Movies & Cinema",
+      "enabled": true,
+      "sort_order": 10,
+      "channels": [
+        {
+          "id": "ent-test-movies-1",
+          "name": "Test Movie Night",
+          "description": "Placeholder movie channel using the public Blender Sintel MP4 trailer.",
+          "stream_url": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+          "stream_type": "mp4",
+          "enabled": true,
+          "sort_order": 10,
+          "featured": true
+        },
+        {
+          "id": "ent-test-movies-2",
+          "name": "Test Movie Short",
+          "description": "Placeholder short-film channel using MDN's public CC0 flower MP4 clip.",
+          "stream_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          "stream_type": "mp4",
+          "enabled": true,
+          "sort_order": 20
+        },
+        {
+          "id": "ent-test-movies-3",
+          "name": "Test Movie DASH",
+          "description": "Placeholder movie channel using the public Shaka Angel One DASH manifest.",
+          "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd",
+          "stream_type": "dash",
+          "enabled": true,
+          "sort_order": 30
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Music & Live",
+      "enabled": true,
+      "sort_order": 20,
+      "channels": [
+        {
+          "id": "ent-test-music-1",
+          "name": "Test Music Live",
+          "description": "Placeholder music channel using the public Mux HLS test stream.",
+          "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "stream_type": "hls",
+          "enabled": true,
+          "sort_order": 10
+        },
+        {
+          "id": "ent-test-music-2",
+          "name": "Test Music Stage",
+          "description": "Placeholder stage channel using the public Apple HLS advanced example stream.",
+          "stream_url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+          "stream_type": "hls",
+          "enabled": true,
+          "sort_order": 20
+        }
+      ]
+    }
+  ]
+}

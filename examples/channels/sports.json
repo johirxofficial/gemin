@@ -1,0 +1,63 @@
+{
+  "source_id": "sports",
+  "updated_at": "2026-12-21T00:00:00Z",
+  "notice": "EXAMPLE ONLY — every channel below is a placeholder mapped to an authorized public test stream (Google Shaka, Mux, Samplelib, Akamai). Replace with your own licensed/authorized stream URLs and real request headers before publishing.",
+  "categories": [
+    {
+      "id": "live-sports",
+      "name": "Live Sports",
+      "enabled": true,
+      "sort_order": 10,
+      "channels": [
+        {
+          "id": "sports-test-football",
+          "name": "Test Sports Football",
+          "description": "Placeholder football channel using the public Shaka Angel One HLS test stream.",
+          "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+          "stream_type": "hls",
+          "enabled": true,
+          "sort_order": 10,
+          "featured": true
+        },
+        {
+          "id": "sports-test-cricket",
+          "name": "Test Sports Cricket",
+          "description": "Placeholder cricket channel using the public Mux HLS test stream.",
+          "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "stream_type": "hls",
+          "enabled": true,
+          "sort_order": 20
+        },
+        {
+          "id": "sports-test-highlights",
+          "name": "Test Sports Highlights",
+          "description": "Placeholder highlights channel using a public Samplelib MP4 test clip.",
+          "stream_url": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4",
+          "stream_type": "mp4",
+          "enabled": true,
+          "sort_order": 30
+        }
+      ]
+    },
+    {
+      "id": "motorsport",
+      "name": "Motorsport & More",
+      "enabled": true,
+      "sort_order": 20,
+      "headers": {
+        "Referer": "https://example.com/"
+      },
+      "channels": [
+        {
+          "id": "sports-test-racing",
+          "name": "Test Racing",
+          "description": "Placeholder racing channel using the public Akamai Big Buck Bunny DASH manifest. Inherits the category Referer header.",
+          "stream_url": "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd",
+          "stream_type": "dash",
+          "enabled": true,
+          "sort_order": 10
+        }
+      ]
+    }
+  ]
+}

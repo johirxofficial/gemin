@@ -1,0 +1,134 @@
+name: Android Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: the workflow only reads the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Analyze, test, and build Android APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Flutter 3.50.3
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test --concurrency=1
+
+      # Optional release signing. Configure all four repository secrets to sign
+      # release builds with your own keystore:
+      #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+      #   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+      # Without them the release build falls back to the debug signing key for
+      # build verification only and is NOT production-signed.
+      - name: Configure optional release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] && [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] && [ -n "${ANDROID_KEY_ALIAS:-}" ] && [ -n "${ANDROID_KEY_PASSWORD:-}" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/gemin-release.jks
+            {
+              echo "storeFile=../gemin-release.jks"
+              echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
+              echo "keyAlias=$ANDROID_KEY_ALIAS"
+              echo "keyPassword=$ANDROID_KEY_PASSWORD"
+            } > android/key.properties
+            chmod 600 android/gemin-release.jks android/key.properties
+            echo "Signing: using the release keystore supplied through repository secrets (runner-local; never uploaded)."
+          else
+            echo "::warning::Release signing secrets are not configured. The release APK will be signed with the debug key for build verification only and is NOT production-signed."
+          fi
+
+      # Optional repository variable APP_CONFIG_URL overrides the bootstrap URL
+      # compiled into both APKs. Leave it unset to use BootstrapConfig.configUrl.
+      - name: Build debug APK
+        env:
+          APP_CONFIG_URL: ${{ vars.APP_CONFIG_URL }}
+        run: |
+          set -euo pipefail
+          if [ -n "${APP_CONFIG_URL:-}" ]; then
+            flutter build apk --debug --dart-define=APP_CONFIG_URL="$APP_CONFIG_URL"
+          else
+            flutter build apk --debug
+          fi
+
+      - name: Build release APK
+        env:
+          APP_CONFIG_URL: ${{ vars.APP_CONFIG_URL }}
+        run: |
+          set -euo pipefail
+          if [ -n "${APP_CONFIG_URL:-}" ]; then
+            flutter build apk --release --dart-define=APP_CONFIG_URL="$APP_CONFIG_URL"
+          else
+            flutter build apk --release
+          fi
+
+      - name: Inspect release signing certificate
+        run: |
+          set -euo pipefail
+          ANDROID_SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          APKSIGNER="$(find "$ANDROID_SDK/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          if [ -z "$APKSIGNER" ]; then
+            echo "::error::apksigner was not found in the Android SDK build-tools."
+            exit 1
+          fi
+          "$APKSIGNER" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | tee gemin-apksigner.txt
+          if grep -q "CN=Android Debug" gemin-apksigner.txt; then
+            echo "::warning::app-release.apk is signed with the Android debug certificate. It is a verification build only; do not distribute it as a production release."
+          fi
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemin-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload release APK (verification build)
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemin-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14

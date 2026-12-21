@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "app": {
+    "name": "Gemin",
+    "tagline": "Live TV, in focus.",
+    "version": "1.0.0",
+    "description": "Gemin is a remote-driven Live TV viewer for Android phones and Android TV. Every launch fetches fresh app.json and channel sources; nothing from the remote catalog is cached locally. The example sources below contain only authorized public test streams used as placeholders.",
+    "logo": ""
+  },
+  "ui": {
+    "theme": "dark",
+    "accent_color": "#FFB454",
+    "show_search": true,
+    "show_favorites": true,
+    "show_recently_watched": true,
+    "show_continue_watching": true,
+    "show_featured": true,
+    "history_limit": 20
+  },
+  "playback": {
+    "default_headers": {
+      "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 11; Smart TV Build/RP1A.200720.011)"
+    }
+  },
+  "sources": [
+    {
+      "id": "bangladesh",
+      "name": "Bangladesh",
+      "url": "https://raw.githubusercontent.com/johirxofficial/gemin/main/examples/channels/bangladesh.json",
+      "enabled": true,
+      "sort_order": 10
+    },
+    {
+      "id": "international",
+      "name": "International",
+      "url": "https://raw.githubusercontent.com/johirxofficial/gemin/main/examples/channels/international.json",
+      "enabled": true,
+      "sort_order": 20
+    },
+    {
+      "id": "sports",
+      "name": "Sports",
+      "url": "https://raw.githubusercontent.com/johirxofficial/gemin/main/examples/channels/sports.json",
+      "enabled": true,
+      "sort_order": 30
+    },
+    {
+      "id": "entertainment",
+      "name": "Entertainment",
+      "url": "https://raw.githubusercontent.com/johirxofficial/gemin/main/examples/channels/entertainment.json",
+      "enabled": true,
+      "sort_order": 40
+    }
+  ]
+}

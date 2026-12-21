@@ -1,0 +1,73 @@
+{
+  "source_id": "international",
+  "updated_at": "2026-12-21T00:00:00Z",
+  "notice": "EXAMPLE ONLY — every channel below is a placeholder mapped to an authorized public test stream (Google Shaka, Mux, W3C, Akamai). Replace with your own licensed/authorized stream URLs and real request headers before publishing.",
+  "categories": [
+    {
+      "id": "world-news",
+      "name": "World News",
+      "enabled": true,
+      "sort_order": 10,
+      "channels": [
+        {
+          "id": "intl-test-news-1",
+          "name": "World Test News",
+          "description": "Placeholder world news channel using the public Shaka Angel One HLS test stream.",
+          "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+          "stream_type": "hls",
+          "enabled": true,
+          "sort_order": 10,
+          "featured": true
+        },
+        {
+          "id": "intl-test-news-2",
+          "name": "World Test News TS",
+          "description": "Placeholder news channel using a public raw MPEG-TS test segment from Mux.",
+          "stream_url": "https://test-streams.mux.dev/x36xhzz/url_6/url_846/193039199_mp4_h264_aac_hq_7.ts",
+          "stream_type": "ts",
+          "enabled": true,
+          "sort_order": 20
+        },
+        {
+          "id": "intl-test-news-disabled",
+          "name": "Disabled Placeholder",
+          "description": "Disabled example entry: Gemin hides this channel until enabled is true.",
+          "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "stream_type": "hls",
+          "enabled": false,
+          "sort_order": 30
+        }
+      ]
+    },
+    {
+      "id": "documentaries",
+      "name": "Documentaries",
+      "enabled": true,
+      "sort_order": 20,
+      "channels": [
+        {
+          "id": "intl-test-doc-1",
+          "name": "Sintel Test Documentary",
+          "description": "Placeholder documentary channel using the public Blender Sintel MP4 trailer. Seek controls appear because MP4 is finite.",
+          "stream_url": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+          "stream_type": "mp4",
+          "enabled": true,
+          "sort_order": 10,
+          "headers": {
+            "Referer": "https://example.com/",
+            "Cookie": "example_session=replace-with-authorized-value"
+          }
+        },
+        {
+          "id": "intl-test-doc-2",
+          "name": "Angel Test Documentary",
+          "description": "Placeholder documentary channel using the public Shaka Angel One DASH manifest.",
+          "stream_url": "https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd",
+          "stream_type": "dash",
+          "enabled": true,
+          "sort_order": 20
+        }
+      ]
+    }
+  ]
+}
